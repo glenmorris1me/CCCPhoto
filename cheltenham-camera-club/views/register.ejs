@@ -1,0 +1,13 @@
+\
+<%- include("partials/header") %>
+<section class="panel">
+  <h1>Join Cheltenham Camera Club</h1>
+  <p>Register first, then pay annual dues of $40 to unlock the member gallery and photo upload area.</p>
+  <form action="/register" method="post" class="form">
+    <label>Name <input name="name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" minlength="8" required></label>
+    <button class="button">Create account</button>
+  </form>
+</section>
+<%- include("partials/footer") %>

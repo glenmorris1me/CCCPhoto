@@ -1,0 +1,22 @@
+\
+<%- include("partials/header") %>
+<section class="panel">
+  <h1>Annual dues</h1>
+  <% if (user && user.is_paid) { %>
+    <p>Your membership is active through <strong><%= user.paid_until %></strong>.</p>
+    <a class="button" href="/gallery">Go to gallery</a>
+  <% } else { %>
+    <p>Annual dues are <strong>$40</strong>. Paid members can view and upload photos.</p>
+    <% if (stripeEnabled) { %>
+      <form action="/create-checkout-session" method="post">
+        <button class="button">Pay $40 securely</button>
+      </form>
+    <% } else { %>
+      <p class="note">Stripe is not configured, so demo payment mode is available for testing.</p>
+      <form action="/dues/demo-paid" method="post">
+        <button class="button">Mark paid in demo mode</button>
+      </form>
+    <% } %>
+  <% } %>
+</section>
+<%- include("partials/footer") %>

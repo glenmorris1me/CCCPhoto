@@ -1,0 +1,13 @@
+\
+<%- include("partials/header") %>
+<section class="panel">
+  <h1>Upload a photo</h1>
+  <p>Accepted formats: JPEG, PNG, GIF, WebP, BMP, TIFF, HEIC/HEIF, SVG. Maximum size: 25 MB.</p>
+  <form action="/upload" method="post" enctype="multipart/form-data" class="form">
+    <label>Title <input name="title" maxlength="120"></label>
+    <label>Caption <textarea name="caption" rows="4"></textarea></label>
+    <label>Photo <input type="file" name="photo" accept="image/*,.heic,.heif,.tif,.tiff" required></label>
+    <button class="button">Share photo</button>
+  </form>
+</section>
+<%- include("partials/footer") %>

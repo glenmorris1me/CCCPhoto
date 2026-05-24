@@ -1,0 +1,27 @@
+\
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cheltenham Camera Club</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Cheltenham Camera Club</a>
+  <nav>
+    <a href="/">Home</a>
+    <% if (user) { %>
+      <a href="/gallery">Gallery</a>
+      <a href="/upload">Upload</a>
+      <a href="/dues">Dues</a>
+      <form action="/logout" method="post" class="inline"><button>Log out</button></form>
+    <% } else { %>
+      <a href="/register">Join</a>
+      <a href="/login">Log in</a>
+    <% } %>
+  </nav>
+</header>
+<main>
+<% if (flash) { %><div class="flash"><%= flash %></div><% } %>

@@ -1,0 +1,28 @@
+\
+<%- include("partials/header") %>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Members-only photography community</p>
+    <h1>Share, view, and celebrate local photography.</h1>
+    <p>Members can upload JPEG, PNG, GIF, WebP, BMP, TIFF, HEIC/HEIF, and SVG images after annual dues are paid.</p>
+    <div class="actions">
+      <a class="button" href="/register">Become a member — $40/year</a>
+      <a class="button secondary" href="/login">Member login</a>
+    </div>
+  </div>
+</section>
+
+<h2>Recent member photos</h2>
+<div class="photo-grid">
+  <% photos.forEach(photo => { %>
+    <article class="photo-card">
+      <img src="/uploads/<%= photo.filename %>" alt="<%= photo.title %>">
+      <div>
+        <h3><%= photo.title %></h3>
+        <p>By <%= photo.member_name %></p>
+      </div>
+    </article>
+  <% }) %>
+  <% if (!photos.length) { %><p>No photos have been shared yet.</p><% } %>
+</div>
+<%- include("partials/footer") %>

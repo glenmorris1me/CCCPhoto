@@ -1,0 +1,29 @@
+\
+<%- include("partials/header") %>
+<div class="split-title">
+  <div>
+    <h1>Member gallery</h1>
+    <p>Welcome, <%= user.name %>. Your membership is active through <%= user.paid_until %>.</p>
+  </div>
+  <a class="button" href="/upload">Upload photo</a>
+</div>
+
+<div class="photo-grid">
+  <% photos.forEach(photo => { %>
+    <article class="photo-card">
+      <img src="/uploads/<%= photo.filename %>" alt="<%= photo.title %>">
+      <div>
+        <h3><%= photo.title %></h3>
+        <p><%= photo.caption %></p>
+        <p class="meta">By <%= photo.member_name %> · <%= photo.mime_type %></p>
+        <% if (photo.user_id === user.id || user.is_admin) { %>
+          <form action="/photos/<%= photo.id %>/delete" method="post">
+            <button class="link-button">Delete</button>
+          </form>
+        <% } %>
+      </div>
+    </article>
+  <% }) %>
+  <% if (!photos.length) { %><p>No photos yet. Be the first to upload one.</p><% } %>
+</div>
+<%- include("partials/footer") %>
